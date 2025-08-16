@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, My Love 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f0c29; /* deep purple */
+      --bg2:#302b63; /* indigo */
+      --bg3:#24243e; /* midnight */
+      --glass: rgba(255,255,255,.12);
+      --accent:#ff5fa2;
+      --accent-2:#ffd1e0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:#fff; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 700px at 20% 10%, #311d52 0%, transparent 55%),
+                  radial-gradient(1000px 600px at 80% 90%, #1b2a4a 0%, transparent 50%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2) 40%, var(--bg3));
+      overflow:hidden;
+    }
+    .stars{
+      position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+      background-image: radial-gradient(2px 2px at 20% 30%, #ffffff88 50%, transparent 51%),
+                        radial-gradient(1.5px 1.5px at 70% 60%, #ffffff66 50%, transparent 51%),
+                        radial-gradient(1px 1px at 40% 80%, #ffffff55 50%, transparent 51%),
+                        radial-gradient(1.8px 1.8px at 85% 20%, #ffffff77 50%, transparent 51%);
+      animation: twinkle 6s linear infinite;
+    }
+    @keyframes twinkle{0%,100%{opacity:.35} 50%{opacity:.7}}.center{
+  position:relative; z-index:1; min-height:100%; display:grid; place-items:center; padding:24px;
+}
+.card{
+  width:min(820px, 92vw);
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius:28px; box-shadow:0 20px 60px rgba(0,0,0,.45);
+  padding:32px; overflow:hidden; position:relative;
+}
+.ribbon{
+  position:absolute; inset:auto -60px -60px auto; width:200px; height:200px; transform:rotate(-20deg);
+  background: radial-gradient(80px 80px at 30% 30%, var(--accent) 0, #ff2a6d 60%, transparent 61%),
+              radial-gradient(80px 80px at 70% 70%, #ffa3c4 0, transparent 60%);
+  filter: blur(40px); opacity:.35; pointer-events:none;
+}
+
+h1{
+  margin:0 0 8px; font-size:clamp(32px, 6vw, 56px); font-weight:800; letter-spacing:.5px;
+  background: linear-gradient(90deg, #fff, var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent;
+  font-family:"Dancing Script", cursive;
+}
+h2{
+  margin:0; font-weight:600; opacity:.9; font-size:clamp(16px, 2.6vw, 20px)
+}
+.muted{opacity:.75}
+
+.field{
+  margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;
+}
+input[type="text"]{
+  flex:1 1 260px; padding:16px 18px; border-radius:16px; border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08); color:#fff; font-size:16px; outline:none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+input[type="text"]:focus{ box-shadow:0 0 0 3px rgba(255,95,162,.35); transform: translateY(-1px); }
+
+.btn{
+  appearance:none; border:none; padding:14px 18px; border-radius:16px; font-weight:700; color:#1d1020; cursor:pointer;
+  background:linear-gradient(180deg, #ffd1e0, #ff8cc3); box-shadow:0 10px 24px rgba(255,95,162,.3);
+  transition: transform .15s ease, box-shadow .15s ease; white-space:nowrap;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow:0 14px 32px rgba(255,95,162,.38); }
+
+.hidden{display:none}
+.message{ line-height:1.8; font-size:clamp(16px, 2.4vw, 18px); margin-top:12px; white-space:pre-wrap; min-height:140px; }
+
+.signature{ margin-top:24px; font-family:"Dancing Script", cursive; font-size:clamp(28px, 5vw, 44px); }
+
+.controls{ display:flex; gap:12px; align-items:center; margin-top:18px; flex-wrap:wrap; }
+.chip{
+  padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06);
+  color:#fff; cursor:pointer; font-weight:600;
+}
+
+/* Floating hearts */
+.heart{ position:fixed; font-size:12px; pointer-events:none; animation: floatUp 5s linear forwards; filter: drop-shadow(0 6px 12px rgba(255,90,150,.5)); }
+@keyframes floatUp{
+  0%{ transform: translateY(0) scale(.8) rotate(0deg); opacity:0 }
+  10%{ opacity:1 }
+  100%{ transform: translateY(-120vh) scale(1.6) rotate(360deg); opacity:0 }
+}
+
+footer{ margin-top:24px; opacity:.7; font-size:14px }
+
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="center">
+    <!-- Ask Name Screen -->
+    <section id="welcome" class="card">
+      <div class="ribbon" aria-hidden="true"></div>
+      <h1>Birthday Surprise 🎂✨</h1>
+      <h2 class="muted">First, tell me your beautiful name…</h2>
+      <form id="nameForm" class="field" autocomplete="off">
+        <input id="nameInput" type="text" placeholder="Type your name" required />
+        <button class="btn" type="submit">Start the Magic 💞</button>
+      </form>
+      <div class="controls muted" style="margin-top:10px">Audio will start after you press the button.</div>
+    </section><!-- Message Screen -->
+<section id="main" class="card hidden">
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1 id="headline">Happy Birthday, my love!</h1>
+  <div id="subtitle" class="muted">Today is all about you. 🌙✨</div>
+  <div id="msg" class="message"></div>
+  <div class="signature" id="signature">— Yours, forever</div>
+
+  <div class="controls">
+    <button id="toggleMusic" class="chip" type="button">⏸️ Pause music</button>
+    <button id="replayText" class="chip" type="button">🔁 Replay message</button>
+  </div>
+  <footer>Tip: Share this page or save it as <strong>.html</strong> to keep forever.</footer>
+</section>
+
+  </div>  <!-- Background Music -->  <audio id="bgm" loop preload="auto">
+    <!-- Option 1: Put a file named romantic.mp3 next to this HTML and it will be used -->
+    <source src="romantic.mp3" type="audio/mpeg" />
+    <!-- Option 2: Fallback royalty‑free track (internet required). Replace if you like. -->
+    <source src="https://cdn.pixabay.com/download/audio/2023/05/05/audio_c3c54d9fdc.mp3?filename=hold-me-close-143303.mp3" type="audio/mpeg" />
+  </audio>  <script>
+    const nameForm = document.getElementById('nameForm');
+    const nameInput = document.getElementById('nameInput');
+    const welcome = document.getElementById('welcome');
+    const main = document.getElementById('main');
+    const headline = document.getElementById('headline');
+    const subtitle = document.getElementById('subtitle');
+    const msgEl = document.getElementById('msg');
+    const signature = document.getElementById('signature');
+    const bgm = document.getElementById('bgm');
+    const toggleBtn = document.getElementById('toggleMusic');
+    const replayBtn = document.getElementById('replayText');
+
+    let playing = true;
+
+    function typewriter(el, text, speed=24){
+      el.textContent = '';
+      let i = 0;
+      const timer = setInterval(()=>{
+        el.textContent += text.charAt(i++);
+        if(i >= text.length) clearInterval(timer);
+      }, speed);
+    }
+
+    function makeHearts(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💖','💞','💘','💗','💕','💓'][Math.floor(Math.random()*6)];
+      const startLeft = Math.random()*100; // vw
+      heart.style.left = startLeft + 'vw';
+      heart.style.bottom = '-5vh';
+      heart.style.fontSize = (12 + Math.random()*28) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(()=> heart.remove(), 6000);
+    }
+
+    let heartInterval;
+
+    function startHearts(){
+      heartInterval = setInterval(makeHearts, 500);
+    }
+    function stopHearts(){
+      clearInterval(heartInterval);
+    }
+
+    function buildMessage(name){
+      const n = name.trim() || 'my love';
+      headline.textContent = `Happy Birthday, ${n}!`;
+      const paragraph = `${n}, on your special day I just want to thank you for being the calm in my chaos and the smile in my mornings. Your laugh turns ordinary moments into tiny fireworks, and your kindness makes the world feel safe and warm. If I could wrap a wish, I’d tie it with moonlight and whisper that your heart always finds gentle places to rest. I adore the way you dream, the way you care, and the way you make even silence feel like music. Today and always, I choose you—hand in hand, heart to heart.`;
+      return paragraph;
+    }
+
+    async function playMusic(){
+      try{ await bgm.play(); playing = true; toggleBtn.textContent = '⏸️ Pause music'; }catch(e){ console.log('Autoplay blocked until user gesture.'); }
+    }
+
+    nameForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = nameInput.value;
+      welcome.classList.add('hidden');
+      main.classList.remove('hidden');
+      subtitle.textContent = 'I made this just for you. 💐';
+      typewriter(msgEl, buildMessage(name));
+      signature.textContent = '— Yours, forever';
+      startHearts();
+      await playMusic();
+    });
+
+    toggleBtn.addEventListener('click', ()=>{
+      if(playing){ bgm.pause(); playing = false; toggleBtn.textContent = '▶️ Play music'; }
+      else{ bgm.play(); playing = true; toggleBtn.textContent = '⏸️ Pause music'; }
+    });
+
+    replayBtn.addEventListener('click', ()=>{
+      typewriter(msgEl, buildMessage(headline.textContent.replace('Happy Birthday, ','').replace('!','')));
+    });
+
+    // Accessibility: allow Enter to submit easily on mobile
+    nameInput.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){ e.preventDefault(); nameForm.dispatchEvent(new Event('submit', {cancelable:true})); }
+    });
+
+    // Start a few subtle hearts in the background even before
+    startHearts(); setTimeout(stopHearts, 2000);
+  </script></body>
+</html>
